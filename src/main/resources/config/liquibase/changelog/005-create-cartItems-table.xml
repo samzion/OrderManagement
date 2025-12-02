@@ -1,0 +1,39 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+
+        <changeSet id="create-cart-items-table" author="samson.kayode">
+    <createTable tableName="cart_items">
+        <column name="id" type="SERIAL">
+            <constraints primaryKey="true" nullable="false"/>
+        </column>
+
+        <column name="cart_id" type="INT">
+            <constraints nullable="false" foreignKeyName="fk_cartitems_carts" references="carts(id)" deleteCascade="true"/>
+        </column>
+
+        <column name="product_id" type="INT">
+            <constraints nullable="false" foreignKeyName="fk_cartitems_products" references="products(id)"/>
+        </column>
+
+        <column name="quantity" type="INT">
+            <constraints nullable="false"/>
+        </column>
+
+        <column name="price_at_add" type="DECIMAL(12,2)">
+            <constraints nullable="false"/>
+        </column>
+
+        <column name="status" type="VARCHAR(20)" defaultValue="active"/>
+
+        <column name="created_on" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+
+        <column name="updated_on" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+    </createTable>
+
+</changeSet>
+
+</databaseChangeLog>

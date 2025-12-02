@@ -1,0 +1,13 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+    <include file="config/liquibase/changelog/001-create-products-table.sql" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/002-create-orders-table.sql" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/003-create-orderItems-table.sql" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/004-create-carts-table.sql" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/005-create-cartItems-table.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/006-create-shipments-table.sql" relativeToChangelogFile="false"/>
+</databaseChangeLog>
